@@ -193,7 +193,7 @@ PLaMo 3 Translate は翻訳元の自動検出に対応します (TranslateGemma 
 
 - llama.cpp (MIT License)、mlx-lm (MIT License)、vLLM (Apache License 2.0)、uv (Apache License 2.0 / MIT License)
 - TranslateGemma: Gemma の利用規約
-- PLaMo 3 Translate: **Built with PLaMo**。PLaMo Community License ([日本語](licenses/PLaMo-Community-License-ja.txt) / [English](licenses/PLaMo-Community-License-en.txt))。個人の趣味などの利用は無償です。商用で使うときは[登録フォーム](https://forms.gle/mTL8tBLrMYXKNZD56)での事前登録が必要で、収入または売上が 10 億円を超える場合は別途契約が必要です。訳文を公表するときは PLaMo の生成物であることを明示する決まり (第 5 条) があるので、送信するチャットの翻訳で使うときは「訳文 (原文)」の形にするなど、ご自身で判断してください
+- PLaMo 3 Translate: **Built with PLaMo**。PLaMo Community License ([日本語](licenses/PLaMo-Community-License-ja.txt) / [English](licenses/PLaMo-Community-License-en.txt))。個人の趣味などの利用は無償です。商用で使うときは[登録フォーム](https://forms.gle/mTL8tBLrMYXKNZD56)での事前登録が必要で、収入または売上が 10 億円を超える場合は別途契約が必要です。2026 年 11 月 17 日改定のライセンスでは、翻訳モデルの訳文は PLaMo の生成物であることを明示せずに公表できます (第 5 条第 2 項)。ただし、書籍や論文のような独立した長文の全部または大部分として公表するときは、PLaMo を翻訳に使ったことを奥付や謝辞などに書く決まりです
 
 ## 開発
 

@@ -109,36 +109,36 @@ enum class BuiltinModel(val key: String, val family: ModelFamily, private val di
         "plamo_0_8b", ModelFamily.PLAMO_TRANSLATE,
         mapOf(
             ModelFormat.GGUF to SingleFileDistribution(
-                "pfnet/plamo-3-translate-0.8b-GGUF", "03891e907db8a43c97d3a7c75add125cc6d1f96a",
-                "plamo-3-translate-0.8b-Q4_K_M.gguf", "3dbb09295bfd3350231ba0dba92bc72cb14111ef1b034e37dad39d581bd86b9c", 573_116_288,
+                "pfnet/plamo-3-translate-0.8b-GGUF", "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+                "plamo-3-translate-0.8b-Q4_K_M.gguf", "70891ec70dc7ab4205745a38307867c2881b99239f20327927633abfe4bc9ec6", 573_126_848,
             ),
-            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-MLX-4bit", "e5fe5b7f26ebaeae48db0ce644b932d1d9b91aaa", 979_404_850),
-            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-FP8", "bf8c023c0903b0b8be5c493c4e330ec6319bced9", 1_224_449_947),
-            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-NVFP4", "75a31aafec72556688b1384210515c2ee168a842", 979_423_592),
+            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-MLX-4bit", "1e4243070fec9e40810240f894b60a86c792fc10", 979_436_370),
+            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-FP8", "1cef6f7199d636b56fbb5a2accfda33de6f90412", 1_224_480_401),
+            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-0.8b-NVFP4", "132bdb079c05cd4aa1c18a48b053190f49af7cb6", 979_454_046),
         ),
     ),
     PLAMO_2B(
         "plamo_2b", ModelFamily.PLAMO_TRANSLATE,
         mapOf(
             ModelFormat.GGUF to SingleFileDistribution(
-                "pfnet/plamo-3-translate-2b-GGUF", "f2b4599dff9b3e45c62567eac15e83186b4cb64e",
-                "plamo-3-translate-2b-Q4_K_M.gguf", "2c288ecc7ebfe60c3561726580da3583767f3c41ca3ef5c6825bf6c4cc060787", 1_807_192_480,
+                "pfnet/plamo-3-translate-2b-GGUF", "caf0267797e8a4ae418e7d8c480746be2ea6040c",
+                "plamo-3-translate-2b-Q4_K_M.gguf", "1ffd9073afcc70e35ccc942428aa2b73d7aa2b9ea779bf504b775369e0276c13", 1_807_203_040,
             ),
-            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-2b-MLX-4bit", "63777ddc6dc80aacacd92a1bf6966105f2f6270c", 2_414_612_220),
-            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-2b-FP8", "0f65e0d854a25f9565756d740247bb214ada2d44", 3_433_282_068),
-            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-2b-NVFP4", "4ef40534306ff4f9ab74390ffa2afe2ee39cc2b7", 2_414_640_059),
+            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-2b-MLX-4bit", "b37bcfc26711a619f4e58abafc77262a8425483c", 2_414_643_740),
+            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-2b-FP8", "30ccc331ff330ea8fcb8d08fe72d7b9d1cc73443", 3_433_312_522),
+            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-2b-NVFP4", "5b1446b41017d928dc4aabe25d98a934440a77f5", 2_414_670_513),
         ),
     ),
     PLAMO_8B(
         "plamo_8b", ModelFamily.PLAMO_TRANSLATE,
         mapOf(
             ModelFormat.GGUF to SingleFileDistribution(
-                "pfnet/plamo-3-translate-8b-GGUF", "c420296e9694ccb2455f038b3f29eee5a2200217",
-                "plamo-3-translate-8b-Q4_K_M.gguf", "6b429549113ce0a61281ac72be195697241f89266f4247efec4893e4f580cf10", 5_280_435_168,
+                "pfnet/plamo-3-translate-8b-GGUF", "724c63780fbdbd821c86d7b3378a630b10176246",
+                "plamo-3-translate-8b-Q4_K_M.gguf", "94e5d3f91b421f7c8900ddaac27b11a19f7441426c954bbb25a2fd60a1640187", 5_280_445_728,
             ),
-            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-8b-MLX-4bit", "9d87684408bdf34500b7d6115c257d83350c1fe5", 6_069_761_533),
-            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-8b-FP8", "653dee64c3ea63348f4203ea83a87041cfb92a90", 9_417_724_467),
-            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-8b-NVFP4", "564e98be3431fa6938b6ffee9a12f9008db04f45", 6_069_790_835),
+            ModelFormat.MLX_4BIT to SnapshotDistribution("pfnet/plamo-3-translate-8b-MLX-4bit", "79cbecfbceadb4b330b7e54a73f9a068cfa4e7ba", 6_069_793_053),
+            ModelFormat.FP8 to SnapshotDistribution("pfnet/plamo-3-translate-8b-FP8", "a3dcdaccaa3a08a8a476abb19fe48dd4df992287", 9_417_754_921),
+            ModelFormat.NVFP4 to SnapshotDistribution("pfnet/plamo-3-translate-8b-NVFP4", "ed1f11e7d18e99df250edf95efbb1b69a35fdec0", 6_069_821_289),
         ),
     ),
     ;
