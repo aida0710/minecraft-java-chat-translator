@@ -3,9 +3,7 @@ package com.aida0710.chattranslator
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
-import java.util.Optional
 
 /**
  * アイテムのツールチップ (名前・説明文) を翻訳する。
@@ -26,7 +24,7 @@ class TooltipHandler(private val translator: Translator, private val showOrigina
     }
 
     private class Line(val component: Component) {
-        val runs = runs(component)
+        val runs = ComponentSpans.of(component)
         val text = runs.joinToString("") { it.text }
         val trimmed = text.trim()
         /** 文字のある最初のセグメントのスタイル = その行の基本の色 */
@@ -94,8 +92,8 @@ class TooltipHandler(private val translator: Translator, private val showOrigina
         val textWidth = font.width(styled.joinToString("") { it.text })
         val maxWidth = TextWrap.fitWidth(textWidth, para.size, minWidth, minWidth * 3 / 2)
         val result = TextWrap.wrapSpans(styled, maxWidth) { font.width(it) }
-            .map { component(listOf(Span(base, indent)) + it) }
-            .toMutableList()
+            .map { ComponentSpans.toComponent(listOf(Span(base, indent)) + it) }
+            .toMutableList<Component>()
         if (cfg.tooltipShowOriginal) {
             originals.forEach { result += Component.literal(TextUtil.stripFormatting(it.string)).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC) }
         }
@@ -138,38 +136,5 @@ class TooltipHandler(private val translator: Translator, private val showOrigina
         }
         flush()
         return out
-    }
-
-    private fun component(spans: List<Span<Style>>): Component {
-        val root: MutableComponent = Component.empty()
-        for (s in spans) if (s.text.isNotEmpty()) root.append(Component.literal(s.text).withStyle(s.style))
-        return root
-    }
-
-    private companion object {
-        /** Component を (スタイル, 文字列) の列に平坦化する。文字列中の § 書式コードもスタイルに変換する */
-        fun runs(component: Component): List<Span<Style>> {
-            val out = mutableListOf<Span<Style>>()
-            component.visit<Unit>({ style, contents ->
-                var cur = style
-                val sb = StringBuilder()
-                var k = 0
-                while (k < contents.length) {
-                    val c = contents[k]
-                    val format = if (c == '§' && k + 1 < contents.length) ChatFormatting.getByCode(contents[k + 1]) else null
-                    if (format != null) {
-                        if (sb.isNotEmpty()) { out += Span(cur, sb.toString()); sb.clear() }
-                        cur = if (format == ChatFormatting.RESET) style else cur.applyLegacyFormat(format)
-                        k += 2
-                        continue
-                    }
-                    sb.append(c)
-                    k++
-                }
-                if (sb.isNotEmpty()) out += Span(cur, sb.toString())
-                Optional.empty()
-            }, Style.EMPTY)
-            return out
-        }
     }
 }
