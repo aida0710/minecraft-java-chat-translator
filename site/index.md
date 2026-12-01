@@ -2,7 +2,7 @@
 layout: home
 title: Chat Translator
 # 公開している最新の版。「ダウンロード」は Release のタグ chat-translator-v<版> を開く
-version: "0.3.3"
+version: "0.3.4"
 icon: /assets/icon.svg
 minecraft: "26.3"
 loaders: [Forge, NeoForge, Fabric]
