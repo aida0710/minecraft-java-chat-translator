@@ -11,11 +11,8 @@ permissions:
   contents: write
 
 jobs:
-  chat-translator:
+  build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: chat-translator
     steps:
       - uses: actions/checkout@v7
 
@@ -74,13 +71,13 @@ jobs:
         with:
           name: chattranslator
           path: |
-            chat-translator/*/build/libs/chattranslator-*.jar
-            !chat-translator/*/build/libs/*-slim.jar
+            */build/libs/chattranslator-*.jar
+            !*/build/libs/*-slim.jar
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/chat-translator-v')
         uses: softprops/action-gh-release@v3
         with:
           name: Chat Translator ${{ env.VERSION }}
-          body_path: chat-translator/release-notes/${{ env.VERSION }}.md
-          files: chat-translator/*/build/libs/chattranslator-*[0-9].jar
+          body_path: release-notes/${{ env.VERSION }}.md
+          files: '*/build/libs/chattranslator-*[0-9].jar'
