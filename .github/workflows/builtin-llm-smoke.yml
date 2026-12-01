@@ -37,8 +37,8 @@ jobs:
           - { name: macOS GGUF Gemma CPU, os: macos-latest, model: GEMMA_4B, format: GGUF, gpu: CPU }
           - { name: macOS MLX PLaMo, os: macos-latest, model: PLAMO_0_8B, format: MLX_4BIT, gpu: METAL }
           - { name: macOS MLX Gemma, os: macos-latest, model: GEMMA_4B, format: MLX_4BIT, gpu: METAL }
-          # MLX が動く最も古い macOS
-          - { name: macOS 14 MLX PLaMo, os: macos-14, model: PLAMO_0_8B, format: MLX_4BIT, gpu: METAL }
+          # MLX が動くのは macOS 14 以降。GitHub に macOS 14 の環境が無くなったので、残っている最も古い macOS で確かめる
+          - { name: macOS 15 MLX PLaMo, os: macos-15, model: PLAMO_0_8B, format: MLX_4BIT, gpu: METAL }
           - { name: Intel Mac GGUF PLaMo, os: macos-15-intel, model: PLAMO_0_8B, format: GGUF, gpu: CPU }
           # x64 版の Java を Rosetta で動かすランチャーでも、arm64 の推論サーバーを選ぶ
           - { name: x64 Java on Apple silicon GGUF, os: macos-latest, model: PLAMO_0_8B, format: GGUF, gpu: METAL, java-arch: x64 }
