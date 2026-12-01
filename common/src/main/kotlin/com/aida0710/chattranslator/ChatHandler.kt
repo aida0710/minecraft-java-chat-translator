@@ -6,9 +6,7 @@ import net.minecraft.client.multiplayer.chat.GuiMessage
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
-import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
-import java.util.Optional
 
 /**
  * 受信チャットを翻訳する。
@@ -41,7 +39,8 @@ class ChatHandler(private val translator: Translator, private val isOwnMessage: 
         if (!cfg.chatEnabled) return null
         if (isSystem && !cfg.chatTranslateSystemMessages) return null
 
-        val raw = TextUtil.stripFormatting(message.string)
+        val spans = ComponentSpans.of(message)
+        val raw = spans.joinToString("") { it.text }
         val lines = raw.split('\n')
             .map { TextUtil.splitChatPrefix(it) }
             // 自分が翻訳して送った発言がサーバーから戻ってきたものは訳し戻さない
@@ -51,11 +50,12 @@ class ChatHandler(private val translator: Translator, private val isOwnMessage: 
         // 複数行メッセージは一部の行だけ書き換えると装飾が崩れるため追加表示にする
         if (cfg.chatDisplayMode == ChatDisplayMode.REPLACE && canReplace && !raw.contains('\n')) {
             val (prefix, body) = lines.single()
+            val styledBody = StyledBody(original = message, spans = spans, prefixLength = prefix.length, hasDictionaryEntry = translator.dictionaries.lookup(body) != null)
             // キャッシュ済みならその場で差し替え (ちらつき無し)
-            translator.cached(body)?.let { return register(message, prefix, it) }
+            translator.cached(styledBody.source)?.let { return register(styledBody, it) }
             translator.translateChat(
-                body,
-                onSuccess = { translated -> onRenderThread { replaceInChat(message, register(message, prefix, translated)) } },
+                styledBody.source,
+                onSuccess = { translated -> onRenderThread { replaceInChat(message, register(styledBody, translated)) } },
                 onFailure = { _ -> },
             )
             return null
@@ -86,58 +86,34 @@ class ChatHandler(private val translator: Translator, private val isOwnMessage: 
         return true
     }
 
-    private fun register(original: Component, prefix: String, translated: String): Component {
-        val id = nextId++
-        val hover = HoverEvent.ShowText(T.tr("chat.original_prefix").withStyle(ChatFormatting.GRAY).append(original.copy()))
-        // "[MVP+] Name: " の部分は原文の装飾のまま残し、本文は原文本文の先頭の装飾を引き継ぐ
-        val (head, bodyStyle, bodyCodes) = splitStyled(original, prefix.length)
-        val component = Component.empty()
-            .append(head)
-            .append(Component.literal(bodyCodes + translated).withStyle(bodyStyle.withHoverEvent(hover)))
-            .append(button(id, T.tr("chat.show_original"), T.tr("chat.show_original.tooltip")))
-        entries[id] = Entry(original, component, component)
-        return component
+    /**
+     * 1 行のメッセージを "[MVP+] Name: " の部分 (head) と本文に分けたもの。
+     * 本文の色の付いた語句はタグで囲んで翻訳エンジンに渡し、訳文の対応する語句に同じ色を付ける ([StyleMarkup])。
+     * 辞書の訳語は原文と完全一致で引くので、辞書にある本文はタグを付けずに訳す
+     */
+    private class StyledBody(val original: Component, spans: List<Span<Style>>, prefixLength: Int, hasDictionaryEntry: Boolean) {
+        val head = StyleMarkup.slice(spans, 0 until prefixLength)
+        private val body = StyleMarkup.slice(spans, prefixLength until spans.sumOf { it.text.length })
+        /** 訳文でタグの外に出た語句と、タグが崩れたときの訳文全体に使う装飾 */
+        private val base = StyleMarkup.dominant(body)
+        private val markup = if (hasDictionaryEntry) null else StyleMarkup.encode(body, base)
+        /** 翻訳エンジンに渡す文 */
+        val source = markup?.text ?: body.joinToString("") { it.text }
+
+        fun styled(translated: String): List<Span<Style>> {
+            if (markup == null) return listOf(Span(base, translated))
+            return StyleMarkup.decode(translated, markup, base) ?: listOf(Span(base, StyleMarkup.strip(translated)))
+        }
     }
 
-    private data class Split(val head: MutableComponent, val bodyStyle: Style, val bodyCodes: String)
-
-    /**
-     * 原文の先頭 visibleChars 文字 (§ 書式コードを除いた文字数) を装飾付きのまま切り出し、
-     * それに続く本文の最初の文字の装飾 (Style と有効な § コード) を返す。
-     */
-    private fun splitStyled(original: Component, visibleChars: Int): Split {
-        val head = Component.empty()
-        var count = 0
-        var bodyStyle: Style? = null
-        var bodyCodes = ""
-        original.visit<Unit>({ style, contents ->
-            val sb = StringBuilder()
-            var codes = ""
-            var i = 0
-            while (i < contents.length) {
-                val c = contents[i]
-                if (c == '§' && i + 1 < contents.length) {
-                    val code = contents.substring(i, i + 2)
-                    // 色コードはそれまでの書式をリセットする
-                    codes = if (code[1].lowercaseChar() in "0123456789abcdefr") code else codes + code
-                    if (count < visibleChars) sb.append(code)
-                    i += 2
-                    continue
-                }
-                if (count < visibleChars) {
-                    sb.append(c)
-                    count++
-                } else if (!c.isWhitespace()) {
-                    bodyStyle = style
-                    bodyCodes = codes
-                    break
-                }
-                i++
-            }
-            if (sb.isNotEmpty()) head.append(Component.literal(sb.toString()).withStyle(style))
-            if (bodyStyle != null) Optional.of(Unit) else Optional.empty()
-        }, Style.EMPTY)
-        return Split(head, bodyStyle ?: Style.EMPTY, bodyCodes)
+    private fun register(body: StyledBody, translated: String): Component {
+        val id = nextId++
+        val hover = HoverEvent.ShowText(T.tr("chat.original_prefix").withStyle(ChatFormatting.GRAY).append(body.original.copy()))
+        // head は原文の装飾のまま残す。訳文にカーソルを合わせると原文が出る
+        val component = ComponentSpans.toComponent(body.head + body.styled(translated).map { Span(it.style.withHoverEvent(hover), it.text) })
+            .append(button(id, T.tr("chat.show_original"), T.tr("chat.show_original.tooltip")))
+        entries[id] = Entry(body.original, component, component)
+        return component
     }
 
     private fun button(id: Int, label: Component, tooltip: Component): Component =

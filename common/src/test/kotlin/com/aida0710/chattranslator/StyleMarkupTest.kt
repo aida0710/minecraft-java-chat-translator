@@ -86,8 +86,17 @@ class StyleMarkupTest {
     }
 
     @Test
-    fun dominantStyleHasMostLetters() {
+    fun dominantStyleIsTheOneSplitIntoMostSegments() {
         assertEquals("red", StyleMarkup.dominant(spans("darkred" to "❣ ", "red" to "Requires ", "purple" to "HotM 7", "red" to ".")))
+        // 色の付いた語句の方が長くても、語句を挟んでいる側が地の色
+        assertEquals("green", StyleMarkup.dominant(spans("green" to "You purchased ", "gold" to "Enchanted Diamond ", "green" to "for ", "gold" to "500 coins", "green" to "!")))
+    }
+
+    @Test
+    fun dominantStyleHasMostLettersWhenSegmentCountsAreEqual() {
+        assertEquals("gold", StyleMarkup.dominant(spans("gold" to "Ability: Wither Impact  ", "yellow" to "RIGHT CLICK")))
+        // 空白だけの区間は数えない
+        assertEquals("gray", StyleMarkup.dominant(spans("red" to "A", "white" to " ", "gray" to "long sentence", "white" to " ", "red" to "B", "gray" to " ends here")))
     }
 
     @Test

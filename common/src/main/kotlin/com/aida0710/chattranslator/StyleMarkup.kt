@@ -74,11 +74,23 @@ object StyleMarkup {
     /** タグを取り除いた訳文 (タグが崩れたときに平文として使う) */
     fun strip(translated: String): String = unescape(TAG.replace(translated, ""))
 
-    /** 文字の数が最も多いスタイル (訳文でタグの外に出た語句の色に使う) */
+    /**
+     * 文の地の色にあたるスタイル (訳文でタグの外に出た語句の色に使う)。
+     * 色の付いた語句は地の文に挟まるので、区間の数が最も多いスタイルを選ぶ。こうするとタグで囲む語句も最も少なくなり、訳が崩れにくい。
+     * 区間の数が同じなら文字の数が多い方
+     */
     fun <S> dominant(spans: List<Span<S>>): S {
-        val letters = LinkedHashMap<S, Int>()
-        for (s in spans) letters.merge(s.style, s.text.count { it.isLetter() }, Int::plus)
-        return letters.maxBy { it.value }.key
+        class Count(var segments: Int = 0, var letters: Int = 0)
+        val counts = LinkedHashMap<S, Count>()
+        var previous: S? = null
+        for (span in spans) {
+            val count = counts.getOrPut(span.style) { Count() }
+            count.letters += span.text.count { it.isLetter() }
+            if (span.text.isBlank()) continue
+            if (span.style != previous) count.segments++
+            previous = span.style
+        }
+        return counts.entries.maxWith(compareBy({ it.value.segments }, { it.value.letters })).key
     }
 
     /** spans を連結した文字列のうち range の部分 */
