@@ -7,18 +7,18 @@ on:
   pull_request:
     paths:
       - .github/workflows/builtin-llm-smoke.yml
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/Builtin*.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/CommandHost.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/Downloader.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/GpuBackend.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/HostPlatform.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/HuggingFaceHub.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/InferenceServerRuntime.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/LlamaCppRuntime.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/LlamaReleases.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/MacQuarantine.kt
-      - chat-translator/common/src/main/kotlin/com/aida0710/chattranslator/Python*.kt
-      - chat-translator/common/src/main/resources/assets/chattranslator/python/**
+      - common/src/main/kotlin/com/aida0710/chattranslator/Builtin*.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/CommandHost.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/Downloader.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/GpuBackend.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/HostPlatform.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/HuggingFaceHub.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/InferenceServerRuntime.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/LlamaCppRuntime.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/LlamaReleases.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/MacQuarantine.kt
+      - common/src/main/kotlin/com/aida0710/chattranslator/Python*.kt
+      - common/src/main/resources/assets/chattranslator/python/**
 
 permissions:
   contents: read
@@ -48,7 +48,6 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: chat-translator
     steps:
       - uses: actions/checkout@v7
       - name: Install Rosetta for the x64 Java
@@ -74,17 +73,14 @@ jobs:
         with:
           name: logs-${{ matrix.name }}
           path: |
-            chat-translator/common/build/test-results/test/*.xml
-            chat-translator/common/build/reports/tests/test
+            common/build/test-results/test/*.xml
+            common/build/reports/tests/test
           if-no-files-found: ignore
 
   wsl:
     name: Windows WSL command host
     runs-on: windows-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: chat-translator
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -110,9 +106,6 @@ jobs:
     name: macOS game client
     runs-on: macos-latest
     timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: chat-translator
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -160,7 +153,7 @@ jobs:
         with:
           name: macos-client
           path: |
-            chat-translator/client.log
-            chat-translator/fabric/run/screenshots
-            chat-translator/fabric/run/logs/latest.log
+            client.log
+            fabric/run/screenshots
+            fabric/run/logs/latest.log
           if-no-files-found: ignore

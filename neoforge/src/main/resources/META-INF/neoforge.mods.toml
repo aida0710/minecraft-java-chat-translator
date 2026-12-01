@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Apache-2.0"
+issueTrackerURL="https://github.com/aida0710/minecraft-java-chat-translator/issues"
+
+[[mods]]
+modId="chattranslator"
+version="${mod_version}"
+displayName="Chat Translator"
+authors="aida0710"
+displayURL="https://aida0710.github.io/minecraft-java-chat-translator/"
+# NeoForge 26.3 では logoFile は非推奨で、使うと起動時に警告の画面が出る。正方形のアイコンは iconFile に書く
+iconFile="assets/chattranslator/icon.png"
+description='''
+Translates chat, item tooltips and books, and sends your own chat translated, with a built-in LLM (PLaMo 3 Translate or TranslateGemma) or Claude / DeepL / Google / OpenAI-compatible APIs.
+チャット・アイテムの説明・本を翻訳し、自分の発言も翻訳して送れます (日本語 / English / 简体中文 UI)。
+'''
+
+# チャット欄の既存メッセージを訳文に差し替えるため (common の META-INF/accesstransformer.cfg)
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.chattranslator]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neoforge_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.chattranslator]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"

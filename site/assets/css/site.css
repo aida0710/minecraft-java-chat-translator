@@ -1,8 +1,8 @@
 /*
- * Minecraft Java Mods の紹介サイト。Minecraft の画面の作りを借りる:
+ * Chat Translator の紹介サイト。Minecraft の画面の作りを借りる:
  *  - 見出しの背景は空と地面、ページの背景は設定画面の暗い土
- *  - 内容はインベントリの灰色の板 (gui-panel)、mod のカードはアイテムの説明 (tooltip-box) の形
- *  - 見出しとカードはドット絵の書体 (DotGothic16)、本文は読みやすさを優先して Noto Sans JP
+ *  - 内容はインベントリの灰色の板 (gui-panel)、チャット欄の例の原文はアイテムの説明 (tooltip-box) の形
+ *  - 見出しはドット絵の書体 (DotGothic16)、本文は読みやすさを優先して Noto Sans JP
  */
 :root {
   --sky-top: #4f86e0;
@@ -340,16 +340,7 @@ a {
   width: 100%;
 }
 
-/* ---- mod の一覧 (アイテムの説明の形) ---- */
-
-.mod-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* ---- アイテムの説明の形の枠 (チャット欄の例で原文を出す) ---- */
 
 .tooltip-box {
   display: block;
@@ -360,59 +351,6 @@ a {
   border: 3px solid;
   border-image: linear-gradient(var(--tooltip-border-top), var(--tooltip-border-bottom)) 1;
   outline: 3px solid var(--tooltip-bg);
-}
-
-/* カードの縁 (outline) を使っているので、キーボードで選んだときの枠をここで上書きする */
-.tooltip-box:focus-visible {
-  outline: 3px solid var(--mc-yellow);
-}
-
-.mod-card:hover .mod-card-name,
-.mod-card:focus-visible .mod-card-name {
-  text-decoration: underline;
-}
-
-.mod-card-shot {
-  width: 100%;
-  margin-bottom: 10px;
-}
-
-.mod-card-body {
-  display: block;
-  padding: 0 8px 6px;
-  font-family: var(--pixel);
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.mod-card-name {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 22px;
-  text-shadow: 2px 2px 0 #3f153f;
-}
-
-.mod-card-icon {
-  display: inline-block;
-  width: 1.4em;
-  height: 1.4em;
-  margin-right: 0.35em;
-  vertical-align: -0.35em;
-}
-
-.lore {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--mc-gray);
-}
-
-.stat-line {
-  display: block;
-  color: var(--mc-white);
-}
-
-.stat-key {
-  color: var(--mc-gray);
 }
 
 /* ---- できること ---- */
