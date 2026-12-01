@@ -1,6 +1,6 @@
 # 紹介サイト (GitHub Pages)
 
-https://aida0710.github.io/chat-translator/ のソース。`main` の `site/` が変わると `.github/workflows/pages.yml` が Jekyll で組み立てて公開する。
+https://aida0710.github.io/minecraft-java-chat-translator/ のソース。`main` の `site/` が変わると `.github/workflows/pages.yml` が Jekyll で組み立てて公開する。
 
 ## ページの書き方
 
@@ -26,4 +26,4 @@ docker run --rm -v "$PWD/site:/srv" -w /srv -p 4000:4000 ruby:3.3 \
   sh -c "gem install --silent jekyll kramdown-parser-gfm webrick && jekyll serve --host 0.0.0.0"
 ```
 
-http://localhost:4000/chat-translator/ で見られる。
+http://localhost:4000/minecraft-java-chat-translator/ で見られる。

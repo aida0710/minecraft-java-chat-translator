@@ -1,8 +1,8 @@
 # Chat Translator の紹介サイト (GitHub Pages)。ページは index.md の 1 枚 (書き方は site/README.md)
 title: Chat Translator
 url: https://aida0710.github.io
-baseurl: /chat-translator
-repository: aida0710/chat-translator
+baseurl: /minecraft-java-chat-translator
+repository: aida0710/minecraft-java-chat-translator
 
 markdown: kramdown
 kramdown:

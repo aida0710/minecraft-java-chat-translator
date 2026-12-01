@@ -93,7 +93,7 @@ features:
 
 ## 入れ方
 
-1. [ダウンロード](https://github.com/aida0710/chat-translator/releases)から、使うローダーの jar を取ります（Forge は `chattranslator-forge-…jar`、NeoForge は `chattranslator-neoforge-…jar`、Fabric は `chattranslator-fabric-…jar`）。Fabric では [Fabric API](https://modrinth.com/mod/fabric-api) も必要です
+1. [ダウンロード](https://github.com/aida0710/minecraft-java-chat-translator/releases)から、使うローダーの jar を取ります（Forge は `chattranslator-forge-…jar`、NeoForge は `chattranslator-neoforge-…jar`、Fabric は `chattranslator-fabric-…jar`）。Fabric では [Fabric API](https://modrinth.com/mod/fabric-api) も必要です
 2. jar を `.minecraft/mods/` に入れて起動します
 3. ワールドかサーバーに入り、`/chattranslator` で設定画面を開きます
 4. 「翻訳エンジン」タブでエンジンを選びます。内蔵 LLM なら「インストール」を押すだけです（約 0.6GB。ゲーム中だけ動きます）。クラウドのサービスなら API キーを貼り付けます
@@ -116,14 +116,14 @@ features:
 - 送信の翻訳は最初は OFF です。「送信」タブで ON にします
 - Hypixel とは関係のない、個人が作った mod です。サーバーのルールに合うかはご自身で確かめてください
 
-詳しい使い方とコマンドは [README](https://github.com/aida0710/chat-translator#readme) にあります。
+詳しい使い方とコマンドは [README](https://github.com/aida0710/minecraft-java-chat-translator#readme) にあります。
 
 </div>
 <div data-lang="en" markdown="1">
 
 ## Install
 
-1. Get the jar for your loader from [Downloads](https://github.com/aida0710/chat-translator/releases): `chattranslator-forge-…jar` for Forge, `chattranslator-neoforge-…jar` for NeoForge, or `chattranslator-fabric-…jar` for Fabric. Fabric also needs [Fabric API](https://modrinth.com/mod/fabric-api)
+1. Get the jar for your loader from [Downloads](https://github.com/aida0710/minecraft-java-chat-translator/releases): `chattranslator-forge-…jar` for Forge, `chattranslator-neoforge-…jar` for NeoForge, or `chattranslator-fabric-…jar` for Fabric. Fabric also needs [Fabric API](https://modrinth.com/mod/fabric-api)
 2. Put the jar in `.minecraft/mods/` and start the game
 3. Join a world or a server and open the settings with `/chattranslator`
 4. Pick an engine on the "Engine" tab. For the built-in LLM, just press "Install" (about 0.6 GB; it only runs while you play). For a cloud service, paste your API key
@@ -146,6 +146,6 @@ features:
 - Translating sent messages is off by default. Turn it on in the "Sending" tab
 - This is a personal project and is not affiliated with Hypixel. Check that it fits the rules of the server you play on
 
-See the [README](https://github.com/aida0710/chat-translator#readme) for full usage and commands (in Japanese).
+See the [README](https://github.com/aida0710/minecraft-java-chat-translator#readme) for full usage and commands (in Japanese).
 
 </div>

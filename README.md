@@ -6,7 +6,7 @@
 
 A client-side Minecraft: Java Edition mod that translates chat, item tooltips and books, and sends your own messages translated. This README is in Japanese; the website has an English page.
 
-紹介ページ / Website: https://aida0710.github.io/chat-translator/ ・ ダウンロード / Download: [Releases](https://github.com/aida0710/chat-translator/releases)
+紹介ページ / Website: https://aida0710.github.io/minecraft-java-chat-translator/ ・ ダウンロード / Download: [Releases](https://github.com/aida0710/minecraft-java-chat-translator/releases)
 
 - 対応: Minecraft **26.3** / Java 25
   - Forge **66.0.x**
@@ -24,7 +24,7 @@ A client-side Minecraft: Java Edition mod that translates chat, item tooltips an
 
 ## 1. 導入
 
-1. [Releases](https://github.com/aida0710/chat-translator/releases) から、使うローダーの jar を取得 (紹介ページ: https://aida0710.github.io/chat-translator/)
+1. [Releases](https://github.com/aida0710/minecraft-java-chat-translator/releases) から、使うローダーの jar を取得 (紹介ページ: https://aida0710.github.io/minecraft-java-chat-translator/)
    - Forge: `chattranslator-forge-x.y.z.jar`
    - NeoForge: `chattranslator-neoforge-x.y.z.jar`
    - Fabric: `chattranslator-fabric-x.y.z.jar` (Fabric API も `mods/` に入れる)

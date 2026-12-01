@@ -1,7 +1,7 @@
 Chat Translator
 Copyright 2026 aida0710
 Licensed under the Apache License, Version 2.0 (META-INF/LICENSE in the jar).
-Source code: https://github.com/aida0710/chat-translator
+Source code: https://github.com/aida0710/minecraft-java-chat-translator
 
 This jar bundles the following libraries. The build script
 (gradle/loader.gradle) moves their classes to another

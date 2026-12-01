@@ -1,7 +1,7 @@
 modLoader="javafml"
 loaderVersion="[66,)"
 license="Apache-2.0"
-issueTrackerURL="https://github.com/aida0710/chat-translator/issues"
+issueTrackerURL="https://github.com/aida0710/minecraft-java-chat-translator/issues"
 clientSideOnly=true
 
 [[mods]]
@@ -9,7 +9,7 @@ modId="chattranslator"
 version="${mod_version}"
 displayName="Chat Translator"
 authors="aida0710"
-displayURL="https://aida0710.github.io/chat-translator/"
+displayURL="https://aida0710.github.io/minecraft-java-chat-translator/"
 logoFile="assets/chattranslator/icon.png"
 description='''
 Translates chat, item tooltips and books, and sends your own chat translated, with a built-in LLM (PLaMo 3 Translate or TranslateGemma) or Claude / DeepL / Google / OpenAI-compatible APIs.
